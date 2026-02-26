@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Factory</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="background-grid"></div>
+
+    <div id="game-container">
+        <header>
+            <div>ENGLISH FACTORY</div>
+            <div class="stats">Score: <span id="score">0</span> | Lives: <span id="lives">3</span></div>
+        </header>
+
+        <div id="conveyor-belt">
+            <div id="word-box">?</div>
+            <div id="timer-bar-container">
+                <div id="timer-bar"></div>
+            </div>
+        </div>
+
+        <div id="controls">
+            <button class="btn-class btn-noun" onclick="checkAnswer('noun')">NOUN<br><span class="subtitle">(Substantivo)</span></button>
+            <button class="btn-class btn-verb" onclick="checkAnswer('verb')">VERB<br><span class="subtitle">(Verbo)</span></button>
+            <button class="btn-class btn-adj" onclick="checkAnswer('adjective')">ADJECTIVE<br><span class="subtitle">(Adjetivo)</span></button>
+        </div>
+
+        <div id="start-screen" class="overlay">
+            <h1>Welcome!</h1>
+            <p>Sua missão é classificar as palavras em inglês.<br>Identifique se é Noun, Verb ou Adjective!</p>
+            <button class="btn-start" onclick="startGame()">START SHIFT</button>
+            <button class="action-btn btn-voltar" onclick="voltarMenu()">Voltar ao Menu</button>
+        </div>
+
+        <div id="game-over-screen" class="overlay hidden">
+            <h1>GAME OVER</h1>
+            <p>Production stopped!</p>
+            <p style="font-size: 1.5rem;" id="final-info">Final Score: <span id="final-score">0</span></p>
+            <button class="btn-start" onclick="startGame()">TRY AGAIN</button>
+            <button class="action-btn btn-voltar" onclick="voltarMenu()">Voltar ao Menu</button>
+        </div>
+    </div>
+
+    <script src="script/ing.js"></script>
+</body>
+</html>

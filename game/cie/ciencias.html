@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratório de Ciências</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="background-grid"></div>
+
+    <div id="game-container">
+        <header>
+            <div>LABORATÓRIO DE MATÉRIA</div>
+            <div class="stats">Pontos: <span id="score">0</span> | Vidas: <span id="lives">3</span></div>
+        </header>
+
+        <div id="conveyor-belt">
+            <div id="word-box">?</div>
+            <div id="timer-bar-container">
+                <div id="timer-bar"></div>
+            </div>
+        </div>
+
+        <div id="controls">
+            <button class="btn-class btn-sol" onclick="checkAnswer('solido')">SÓLIDO</button>
+            <button class="btn-class btn-liq" onclick="checkAnswer('liquido')">LÍQUIDO</button>
+            <button class="btn-class btn-gas" onclick="checkAnswer('gasoso')">GASOSO</button>
+        </div>
+
+        <div id="start-screen" class="overlay">
+            <h1>Bem-vindo Cientista!</h1>
+            <p>Analise a amostra na esteira.<br>Classifique o estado físico da matéria!</p>
+            <button class="btn-start" onclick="startGame()">INICIAR ANÁLISE</button>
+            <button class="action-btn btn-voltar" onclick="voltarMenu()">Voltar ao Menu</button>
+        </div>
+
+        <div id="game-over-screen" class="overlay hidden">
+            <h1>FALHA DE CONTENÇÃO</h1>
+            <p>O experimento falhou!</p>
+            <p style="font-size: 1.5rem;" id="final-info">Pontuação Final: <span id="final-score">0</span></p>
+            <button class="btn-start" onclick="startGame()">TENTAR NOVAMENTE</button>
+            <button class="action-btn btn-voltar" onclick="voltarMenu()">Voltar ao Menu</button>
+        </div>
+    </div>
+
+    <script src="script/cie.js"></script>
+</body>
+</html>

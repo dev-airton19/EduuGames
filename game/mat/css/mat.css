@@ -1,0 +1,133 @@
+:root {
+    --primary: #f39c12; /* Amarelo Matemática */
+    --dark: #2c3e50;
+    --light: #ecf0f1;
+    --danger: #e74c3c;
+    --success: #27ae60;
+    --bg-color: #000000;
+}
+
+#background-grid {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    display: flex; flex-wrap: wrap; z-index: 0; pointer-events: none;
+}
+.grid-tile {
+    position: relative; border: 1px solid #1a1a1a;
+    background-color: transparent; box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    margin: 0; display: flex; justify-content: center; align-items: center;
+    height: 100vh; overflow: hidden; color: white;
+}
+
+#game-container {
+    background-color: var(--light);
+    width: 95%;           /* Ocupa quase toda a largura em telas pequenas */
+    max-width: 800px;     /* Mas não passa de 800px em telas grandes */
+    height: 90vh;         /* Ocupa 90% da altura da tela */
+    min-height: 550px;    /* Evita que o jogo fique "esmagado" em telas muito baixas */
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    border: 5px solid var(--dark);
+    z-index: 10;
+}
+
+header {
+    background: repeating-linear-gradient(45deg, var(--primary), var(--primary) 10px, #d35400 10px, #d35400 20px);
+    padding: 15px; color: white; text-align: center; font-weight: bold;
+    text-shadow: 1px 1px 2px black; display: flex; justify-content: space-between; align-items: center;
+}
+
+.stats {
+    background: rgba(0, 0, 0, 0.6); padding: 5px 10px; border-radius: 5px; font-size: 0.9rem;
+}
+
+#conveyor-belt {
+    flex: 1; background-color: #7f8c8d; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; position: relative;
+    border-bottom: 5px solid var(--dark);
+    background-image: linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+#word-box {
+    background-color: white; border: 3px solid var(--dark); padding: 20px 40px;
+    font-size: 2.5rem; font-weight: bold; border-radius: 8px;
+    box-shadow: 0 5px 0 var(--dark); transform: scale(0);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); color: var(--dark); z-index: 2;
+}
+#word-box.active { transform: scale(1); }
+
+#timer-bar-container {
+    width: 80%; height: 10px; background: #34495e; margin-top: 20px; border-radius: 5px; overflow: hidden;
+}
+#timer-bar {
+    width: 100%; height: 100%; background-color: var(--success); transition: width linear;
+}
+
+#controls {
+    padding: 20px; background-color: var(--dark); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
+}
+
+.btn-class {
+    padding: 15px 5px; border: none; border-radius: 8px; font-size: 0.9rem; font-weight: bold;
+    cursor: pointer; color: white; transition: transform 0.1s;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+}
+.btn-class:active { transform: translateY(4px); box-shadow: none; }
+
+.btn-low { background-color: #3498db; }
+.btn-mid { background-color: #9b59b6; }
+.btn-high { background-color: #e67e22; }
+
+.overlay {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(44, 62, 80, 0.95); display: flex; flex-direction: column;
+    justify-content: center; align-items: center; color: white; z-index: 10;
+    text-align: center; padding: 20px;
+}
+.hidden { display: none; }
+
+.btn-start {
+    background-color: var(--success); color: white; padding: 15px 40px;
+    font-size: 1.2rem; border: none; border-radius: 50px; cursor: pointer;
+    box-shadow: 0 5px 0 #1e8449; font-weight: bold; width: 280px;
+}
+
+.btn-voltar {
+    background-color: transparent; border: 2px solid #bdc3c7; color: #bdc3c7;
+    width: 280px; padding: 12px 0; margin-top: 15px; font-size: 1rem;
+    font-weight: bold; border-radius: 50px; cursor: pointer;
+}
+
+.correct-flash { background-color: var(--success) !important; }
+.wrong-flash { background-color: var(--danger) !important; }
+
+/* Para celulares com tela menor que 480px */
+@media (max-width: 480px) {
+    #controls {
+        grid-template-columns: 1fr; /* Empilha os botões um embaixo do outro */
+        gap: 8px;
+        padding: 10px;
+    }
+
+    #word-box {
+        font-size: 1.8rem; /* Diminui um pouco a palavra central */
+        padding: 15px 30px;
+    }
+
+    .btn-class {
+        padding: 12px 5px;
+        font-size: 0.9rem;
+    }
+
+    header {
+        font-size: 0.8rem; /* Diminui o cabeçalho para caber tudo */
+    }
+}

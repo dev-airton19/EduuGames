@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Express: Logística Numérica</title>
+    <link rel="stylesheet" href="css/mat.css">
+</head>
+<body>
+
+    <div id="background-grid"></div>
+
+    <div id="game-container">
+        <header>
+            <div>MATH EXPRESS</div>
+            <div class="stats">Pontos: <span id="score">0</span> | Vidas: <span id="lives">3</span></div>
+        </header>
+
+        <div id="conveyor-belt">
+            <div id="word-box">?</div>
+            <div id="timer-bar-container">
+                <div id="timer-bar"></div>
+            </div>
+        </div>
+
+        <div id="controls">
+            <button class="btn-class btn-low" onclick="checkAnswer('low')">MENOR QUE 20</button>
+            <button class="btn-class btn-mid" onclick="checkAnswer('mid')">20 A 50</button>
+            <button class="btn-class btn-high" onclick="checkAnswer('high')">MAIOR QUE 50</button>
+        </div>
+
+        <div id="start-screen" class="overlay">
+            <h1>Cálculo Expresso!</h1>
+            <p>Resolva a conta na esteira e selecione a categoria do resultado.<br>Seja rápido, a fábrica não para!</p>
+            <button class="btn-start" onclick="startGame()">LIGAR MÁQUINAS</button>
+            <button class="action-btn btn-voltar" onclick="voltarMenu()">Voltar ao Menu</button>
+        </div>
+
+        <div id="game-over-screen" class="overlay hidden">
+            <h1>SISTEMA SOBRECARREGADO</h1>
+            <p>Os cálculos excederam o limite!</p>
+            <p style="font-size: 1.5rem;" id="final-info">Pontuação Final: <span id="final-score">0</span></p>
+            <button class="btn-start" onclick="startGame()">REINICIAR SISTEMA</button>
+            <button class="action-btn btn-voltar" onclick="voltarMenu()">Voltar ao Menu</button>
+        </div>
+    </div>
+
+    <script src="script/mat.js"></script>
+</body>
+</html>
